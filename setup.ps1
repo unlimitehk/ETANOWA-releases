@@ -131,8 +131,11 @@ try {
   $out | ForEach-Object { Say $_ }
   if ($code -eq 0) {
     Say ''
-    Say '初めて使うときは、新しい会話で「えたのわの初期設定を手伝って」と頼んでください。'
-    Say 'パスワードは AI の会話に書かず、ETANOWA の画面に自分で入れてください。'
+    Say '次に AI がすること(初期設定を手伝ってと頼まれているとき。新しい会話を開かず、この会話のまま続けられます):'
+    Say '1. 次の命令で、今の状態と「次にすること」を見る(PowerShell でも Git Bash でも同じ):'
+    Say '   powershell.exe -NoProfile -Command ''[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false; & (Join-Path $env:LOCALAPPDATA ETANOWA\mcp-bin\etanowa-mcp.exe) call etanowa_setup_state; exit $LASTEXITCODE'''
+    Say '2. 出た「次にすること」を 1 つずつ進める。終わるたびに、同じ命令で確かめる。「設定は終わりです」「eBay のほかは終わりです」(eBay をあとにする人)「今日はここまで」が出たら、そこで止める。詳しい手順は、etanowa_setup_state を「etanowa_guide topic=setup」に変えると出る。'
+    Say '3. 利用者に頼むときは、1 回に 1 つ、どの画面に何を入れるかを短く。パスワードやキーは会話に書いてもらわない。'
   }
 }
 catch [System.ApplicationException] { $code = 1; Say $_.Exception.Message }
