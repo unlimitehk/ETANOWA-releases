@@ -125,8 +125,15 @@ try {
     Start-Sleep -Milliseconds 500
   }
 
-  $out = & $mcpExe connect $Client
-  $code = $LASTEXITCODE
+  # 部品を写している最中や、ウイルス対策が調べている間は、1 回目の起動に失敗することがある。そのとき PowerShell は、部品の道を
+  # 先頭に足して呼び直すので、言葉がずれて「使い方」(終了コード 2)が返る。何も変わっていないので、少し待って呼び直す
+  for ($try = 1; ; $try++) {
+    $out = $null
+    try { $out = & $mcpExe connect $Client; $code = $LASTEXITCODE }
+    catch { if ($try -ge 6) { throw }; $code = 2 }
+    if ($code -ne 2 -or $try -ge 6) { break }
+    Start-Sleep -Seconds 1
+  }
   if ($code -eq 2) { Stop-Setup 'この版の ETANOWA は、この方法ではまだつなげません。ETANOWA メニューの「AI(MCP)とつなぐ」で「つなぐ」を押してください。' }
   $out | ForEach-Object { Say $_ }
   if ($code -eq 0) {
