@@ -10,7 +10,13 @@ Claude Code に、次の文をそのまま送ってください。入れる所�
 https://github.com/unlimitehk/ETANOWA-releases の Starter Kit を使って、ETANOWA を始めたい。インストールから eBay の連携まで進めて。
 ```
 
-自分でするのは、パスワード・確認メール・eBay のログインと同意などだけです。新しく作った eBay のデベロッパーキーは、eBay の側の設定が別に要るため、まだつながらないことがあります。
+**招待コードをもらった人は、運営から届いた文をそのまま送ってください。** 登録とログインも、Claude Code が済ませます。
+
+```
+https://github.com/unlimitehk/ETANOWA-releases から ETANOWA を入れて、招待コード ETNW-… で初期設定を最後まで進めて
+```
+
+招待コードが無い人が自分でするのは、パスワード・確認メール・eBay のログインと同意などだけです。新しく作った eBay のデベロッパーキーは、eBay の側の設定が別に要るため、まだつながらないことがあります。
 
 うまく進まないときは、下の「くわしい文」を送ってください。自分で入れるときは、[最新の版](https://github.com/unlimitehk/ETANOWA-releases/releases/latest)の `ETANOWA-Setup-….exe` を開いてください。署名はまだ付いていません。
 
@@ -54,6 +60,10 @@ ETANOWA は Windows のアプリです。利用者の頼みが「入れて、つ
    ```
    powershell.exe -NoProfile -Command '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false; & (Join-Path $env:LOCALAPPDATA ETANOWA\mcp-bin\etanowa-mcp.exe) call etanowa_setup_state; exit $LASTEXITCODE'
    ```
+   頼みの文に招待コード(`ETNW-…`)があれば、先にこれを 1 回だけ実行する(「招待コード」の所をコードに替える)。登録・メールの確認・運営の許可・ログインが済む。「もうログインしています」なら、そのまま進む。
+   ```
+   powershell.exe -NoProfile -Command '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false; & (Join-Path $env:LOCALAPPDATA ETANOWA\mcp-bin\etanowa-mcp.exe) call etanowa_join code=招待コード; exit $LASTEXITCODE'
+   ```
 5. 「次にすること」を 1 つ進めて、4 をもう一度。「設定は終わりです」と出るまでくり返す。「eBay のほかは終わりです」（eBay をあとにする人）か「今日はここまで」（待つだけの時）が出たら、そこで終わってよい。やり方の詳しい説明は、4 の `call etanowa_setup_state` を `call etanowa_guide topic=setup` に変えると出る。
 6. 終わったら、できた所を短く伝えて、「依頼と在庫管理が使えます。どちらから始めますか」と聞く。
 
@@ -64,6 +74,7 @@ ETANOWA は Windows のアプリです。利用者の頼みが「入れて、つ
 - eBay は道具で進める(`call etanowa_guide topic=ebay_connect`)。利用者がするのは、パスワード・2 段階の確認・同意(と、持っていない人はデベロッパーの登録の入力)だけ。
 - 頼むのは 1 回に 1 つ。どの画面に何を入れるかを短く言う。
 - パスワードやキーを、会話に書いてもらわない・コマンドに書かない。パスワードは、利用者が画面に打つか、コピーしてもらって `call etanowa_paste`。eBay のキーは、あなたが利用者のブラウザで「コピー」を押して `call hub_ebay_keys_paste`(Cert ID は、値の文字や画像があなたに返らない押し方のときだけ。できなければ、その「コピー」だけ利用者に頼む)。
+- 会話に書いてよいのは、招待コードだけ(1 回しか使えない)。ほかの所には書き写さない。
 - Windows やセキュリティソフトの警告が出たら、利用者に知らせて止まる。警告や安全の設定は変えない。
 - Claude Code の設定や許可を書きかえない。実行の確認が出たら、利用者に決めてもらう。
 
