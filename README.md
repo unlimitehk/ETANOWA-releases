@@ -7,12 +7,18 @@ ETANOWA(Windows 版)のインストーラーと、自動更新のファイルを
 Claude Code に、次の文をそのまま送ってください。入れる所から、使えるようになる所まで進みます。
 
 ```
-https://github.com/unlimitehk/ETANOWA-releases から ETANOWA をダウンロードして、この PC にインストールして、Claude Code との MCP 接続、eBay の連携設定まで進めて。終わったら、すぐに依頼と在庫管理ができる状態にして。
+https://github.com/unlimitehk/ETANOWA-releases の Starter Kit を使って、ETANOWA を始めたい。インストールから eBay の連携まで進めて。
 ```
 
 自分でするのは、パスワード・確認メール・eBay のログインと同意などだけです。新しく作った eBay のデベロッパーキーは、eBay の側の設定が別に要るため、まだつながらないことがあります。
 
 うまく進まないときは、下の「くわしい文」を送ってください。自分で入れるときは、[最新の版](https://github.com/unlimitehk/ETANOWA-releases/releases/latest)の `ETANOWA-Setup-….exe` を開いてください。署名はまだ付いていません。
+
+### Starter Kit とは
+
+ETANOWA を Claude Code で使うための、手順書のフォルダです。出品・在庫管理・毎日のまとめのやり方が入っていて、お店の方針や自分の決まりも覚えておけます。
+
+もう ETANOWA を入れた人は、[ETANOWA-Starter-Kit.zip](https://github.com/unlimitehk/ETANOWA-releases/raw/main/ETANOWA-Starter-Kit.zip) を開いて、出てきたフォルダを Claude Code で開き、「はじめます」と送ってください。新しいキットを上から重ねても、自分の物(`my` フォルダ)は消えません。
 
 ## もう入れた人(Claude Code につなぐ)
 
@@ -31,6 +37,10 @@ Git Bash: "$(cygpath "$LOCALAPPDATA")/ETANOWA/mcp-bin/etanowa-mcp.exe" connect
 
 ETANOWA は Windows のアプリです。利用者の頼みが「入れて、つないで、設定して」なら、次の順に進めてください。コマンドは、PowerShell でも Git Bash でも、書いてあるとおりに実行できます。
 
+0. Starter Kit を取って、ドキュメントのフォルダに置く(もうあれば、`my` を残して新しくなる)。そのあと、中の `CLAUDE.md` と `.claude/skills/start/SKILL.md` を読み、その手順で進める。「3. 入れて、つなぐ」は、下の 1〜3 のこと。
+   ```
+   powershell.exe -NoProfile -Command '$z = Join-Path $env:TEMP ETANOWA-Starter-Kit.zip; Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/unlimitehk/ETANOWA-releases/main/ETANOWA-Starter-Kit.zip -OutFile $z; $d = [Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments); Expand-Archive -LiteralPath $z -DestinationPath $d -Force; Join-Path $d ETANOWA-Starter-Kit'
+   ```
 1. 手順のスクリプトを取る。
    ```
    powershell.exe -NoProfile -Command 'Invoke-WebRequest -UseBasicParsing -Uri https://raw.githubusercontent.com/unlimitehk/ETANOWA-releases/main/setup.ps1 -OutFile (Join-Path $env:TEMP etanowa-setup.ps1)'
@@ -53,7 +63,7 @@ ETANOWA は Windows のアプリです。利用者の頼みが「入れて、つ
 - 利用者にしかできないのは、パスワードを用意すること・確認メールのリンク・eBay のログインと同意。運営の許可は、待つだけ(その日はそこで終わってよい)。
 - eBay は道具で進める(`call etanowa_guide topic=ebay_connect`)。利用者がするのは、パスワード・2 段階の確認・同意(と、持っていない人はデベロッパーの登録の入力)だけ。
 - 頼むのは 1 回に 1 つ。どの画面に何を入れるかを短く言う。
-- パスワードやキーを、会話に書いてもらわない・コマンドに書かない。利用者が画面に打つか、コピーしてもらって欄に入れる（パスワードは `call etanowa_paste`、eBay のキーは `call hub_ebay_keys_paste`）。
+- パスワードやキーを、会話に書いてもらわない・コマンドに書かない。パスワードは、利用者が画面に打つか、コピーしてもらって `call etanowa_paste`。eBay のキーは、あなたが利用者のブラウザで「コピー」を押して `call hub_ebay_keys_paste`(Cert ID は、値の文字や画像があなたに返らない押し方のときだけ。できなければ、その「コピー」だけ利用者に頼む)。
 - Windows やセキュリティソフトの警告が出たら、利用者に知らせて止まる。警告や安全の設定は変えない。
 - Claude Code の設定や許可を書きかえない。実行の確認が出たら、利用者に決めてもらう。
 
